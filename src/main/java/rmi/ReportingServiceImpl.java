@@ -9,11 +9,12 @@ public class ReportingServiceImpl implements ReportingService {
     private Map<String, Integer> siteVisits = new HashMap<>();
 
     public void recordVisit(VisitEvent event) {
+        String siteId = event.getSiteId();
         siteVisits.put(
-                event.siteId,
-                siteVisits.getOrDefault(event.siteId, 0) + 1
+                siteId,
+                siteVisits.getOrDefault(siteId, 0) + 1
         );
-        System.out.println("Visit recorded for site: " + event.siteId);
+        System.out.println("Visit recorded for site: " + siteId);
     }
 
     public int getTotalVisitors(String siteId) {
