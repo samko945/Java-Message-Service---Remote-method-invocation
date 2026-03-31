@@ -8,12 +8,12 @@ import java.rmi.RemoteException;
 
 /*
 
-Reporting Service (RMI Interface)
+Reporting Service (Interface)
 This interface is the system contract that defines:
 - What operations are allowed
 - What data is exchanged
 - How components communicate
-All system components (server, client, logic) must follow this
+All system components (server, client, logic) follow this
 
  */
 
