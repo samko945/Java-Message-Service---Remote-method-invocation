@@ -15,6 +15,8 @@ public class ReportingServer {
 
             System.out.println("Server ready");
 
+            Thread.sleep(Long.MAX_VALUE);
+
         } catch (Exception e) {
             System.out.println("Reporting Server failed to register ReportingService: " + e);
         }
