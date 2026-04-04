@@ -15,7 +15,7 @@ public class ReportingServiceImpl extends UnicastRemoteObject implements Reporti
 
     private Map<String, Integer> siteVisits = new HashMap<>();
 
-    public void recordVisit(VisitEvent event) {
+    public void recordVisit(VisitEvent event) throws RemoteException {
         String visitId = event.getVisitId();
         String siteId = event.getSiteId();
         siteVisits.put(
@@ -25,7 +25,15 @@ public class ReportingServiceImpl extends UnicastRemoteObject implements Reporti
         System.out.println("VisitId " + visitId + " recorded at siteId " + siteId);
     }
 
-    public int getTotalVisitors(String siteId) {
-        return siteVisits.getOrDefault(siteVisits, 0);
+    public int getTotalVisitors() throws RemoteException {
+        int total = 0;
+        for (int count : siteVisits.values()) {
+            total += count;
+        }
+        return total;
+    }
+
+    public int getSiteVisitors(String siteId) throws RemoteException {
+        return siteVisits.getOrDefault(siteId, 0);
     }
 }

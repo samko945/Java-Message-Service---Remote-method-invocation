@@ -19,5 +19,6 @@ All system components (server, client, logic) follow this
 
 public interface ReportingService extends Remote {
     void recordVisit(VisitEvent event) throws RemoteException;
-    int getTotalVisitors(String siteId) throws RemoteException;
+    int getTotalVisitors() throws RemoteException;
+    int getSiteVisitors(String siteId) throws RemoteException;
 }
