@@ -9,17 +9,21 @@ public class SiteServer {
     private static int registryPort = 1995;
 
     public static void main(String[] args) {
-        try {
-            String siteId = args[0];
+        String siteId = args[0];
+        System.out.println("SiteServer-" + siteId + " started.");
+        String pid = java.lang.management.ManagementFactory.getRuntimeMXBean().getName();
+        System.out.println("PID: " + pid);
 
+        try {
             Registry registry = LocateRegistry.getRegistry(registryHost, registryPort);
+            System.out.println("SiteServer-" + siteId + " connected to registry on " + registryHost + ":" + registryPort);
             ReportingService reportingService = (ReportingService) registry.lookup("ReportingService");
 
             SiteService siteService = new SiteServiceImpl(siteId, reportingService);
 
             registry.rebind("SiteService" + siteId, siteService);
 
-            System.out.println("Site " + siteId + " server running");
+            System.out.println("SiteServer-" + siteId + " server running...");
         } catch (RemoteException e) {
             System.out.println("RMI error while starting Site Server: " + e.getMessage());
         } catch (Exception e) {
