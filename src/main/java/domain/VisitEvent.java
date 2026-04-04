@@ -34,6 +34,6 @@ public class VisitEvent implements Serializable {
     }
 
     public long getTimestampServer() {
-        return this.timestampClient;
+        return this.timestampServer;
     }
 }
