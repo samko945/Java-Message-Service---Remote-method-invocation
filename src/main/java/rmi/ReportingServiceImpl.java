@@ -18,11 +18,12 @@ public class ReportingServiceImpl extends UnicastRemoteObject implements Reporti
     public void recordVisit(VisitEvent event) throws RemoteException {
         String visitId = event.getVisitId();
         String siteId = event.getSiteId();
+        String region = event.getRegion();
         siteVisits.put(
                 siteId,
                 siteVisits.getOrDefault(siteId, 0) + 1
         );
-        System.out.println("VisitId " + visitId + " recorded at siteId " + siteId);
+        System.out.println("VisitId " + visitId + " recorded at siteId " + siteId + " in region " + region);
     }
 
     public int getTotalVisitors() throws RemoteException {
