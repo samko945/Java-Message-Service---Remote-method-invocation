@@ -28,7 +28,7 @@ public class VisitorClient {
             for (int i = 0; i < count; i++) {
                 long timestamp = System.currentTimeMillis();
                 String ticketType = getRandomTicket();
-                System.out.println("Sending event ticketType " + ticketType);
+                System.out.println("Scanned ticketType " + ticketType);
                 siteService.recordVisit(ticketType, timestamp);
                 Thread.sleep(700);
             }
