@@ -39,8 +39,7 @@ public class ReportingServiceImpl extends UnicastRemoteObject implements Reporti
         Map<String, Integer> siteTicketMap = siteTicketTypeVisits.computeIfAbsent(siteId, k -> new HashMap<>());
         siteTicketMap.put(ticketType, siteTicketMap.getOrDefault(ticketType, 0) + 1);
 
-        // TODO update to include absolute count? + ticketType
-        System.out.println("VisitId " + visitId + " recorded at siteId " + siteId + " in region " + region);
+        System.out.println("New Visitor " + totalVisits + ". Ticket=" + ticketType + ", Region=" + region + ", Site=" + siteId);
     }
 
     public synchronized int getTotalVisitors() throws RemoteException {
