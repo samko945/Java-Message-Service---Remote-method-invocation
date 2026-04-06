@@ -18,7 +18,8 @@ public class SiteServiceImpl extends UnicastRemoteObject implements SiteService 
         this.reportingService = reportingService;
     }
 
-    public void recordVisit(String ticketType, long timestampClient) throws RemoteException {
+    // recordVisit was made synchronized to prevent race condition when multiple visitor clients submitted events concurrently (multiple threads) to the same site server, ensuring unique locally generated visit identifiers
+    public synchronized void recordVisit(String ticketType, long timestampClient) throws RemoteException {
         long timestampServer = System.currentTimeMillis();
         this.localVisitorCounter++;
         String compositeId = siteId + "-" + this.localVisitorCounter;
