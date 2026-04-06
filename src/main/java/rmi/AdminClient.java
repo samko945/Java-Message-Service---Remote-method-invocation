@@ -14,8 +14,12 @@ public class AdminClient {
         }
 
         try {
+            System.out.println("Connecting to RMI registry at " + registryHost + ":" + registryPort + "...");
             Registry registry = LocateRegistry.getRegistry(registryHost, registryPort);
+            System.out.println("Connected to RMI registry.");
+            System.out.println("Looking up ReportingService...");
             ReportingService reportingService = (ReportingService) registry.lookup("ReportingService");
+            System.out.println("Lookup successful. Connected to ReportingService.");
 
             String command = args[0];
 
@@ -73,7 +77,7 @@ public class AdminClient {
                 String siteId = args[1];
                 String ticketType = args[2];
                 int count = reportingService.getSiteVisitorsTicketType(siteId, ticketType);
-                System.out.println("Region: " + siteId + ", TicketType: " + ticketType + ", Visitors: " + count);
+                System.out.println("Site: " + siteId + ", TicketType: " + ticketType + ", Visitors: " + count);
             }
 
             else {

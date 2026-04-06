@@ -19,17 +19,20 @@ public class VisitorClient {
         System.out.println("PID: " + pid);
 
         try {
-            System.out.println("SiteServer " + targetSiteId + " connected to registry on " + registryHost + ":" + registryPort);
+            System.out.println("Connecting to RMI registry at " + registryHost + ":" + registryPort + "...");
             Registry registry = LocateRegistry.getRegistry(registryHost, registryPort);
-            SiteService siteService = (SiteService) registry.lookup("SiteService" + targetSiteId);
-
-            System.out.println("Client connected to SiteServer-" + targetSiteId);
+            System.out.println("Connected to RMI registry.");
+            System.out.println("Looking up SiteService-" + targetSiteId + "...");
+            SiteService siteService = (SiteService) registry.lookup("SiteService-" + targetSiteId);
+            System.out.println("Lookup successful. Connected to SiteService-" + targetSiteId);
 
             for (int i = 0; i < count; i++) {
                 long timestamp = System.currentTimeMillis();
                 String ticketType = getRandomTicket();
-                System.out.println("Scanned ticketType " + ticketType);
+
                 siteService.recordVisit(ticketType, timestamp);
+                System.out.println("Scanned ticket type: " + ticketType);
+
                 Thread.sleep(700);
             }
 

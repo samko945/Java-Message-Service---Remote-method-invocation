@@ -25,21 +25,26 @@ public class SiteServer {
         System.out.println("PID: " + pid);
 
         try {
+            System.out.println("Connecting to RMI registry at " + registryHost + ":" + registryPort + "...");
             Registry registry = LocateRegistry.getRegistry(registryHost, registryPort);
-            System.out.println("SiteServer-" + siteId + " connected to registry on " + registryHost + ":" + registryPort);
+            System.out.println("Connected to RMI registry.");
+            System.out.println("Looking up ReportingService...");
             ReportingService reportingService = (ReportingService) registry.lookup("ReportingService");
+            System.out.println("Connected to ReportingService.");
 
             SiteService siteService = new SiteServiceImpl(siteId, region, reportingService);
 
-            registry.rebind("SiteService" + siteId, siteService);
+            System.out.println("Binding SiteService-" + siteId + " to RMI registry...");
+            registry.rebind("SiteService-" + siteId, siteService);
+            System.out.println("SiteService-" + siteId + " successfully bound to registry.");
 
-            System.out.println("SiteServer-" + siteId + " server running...");
+            System.out.println("SiteServer-" + siteId + " running...");
             Thread.sleep(Long.MAX_VALUE);
 
         } catch (RemoteException e) {
-            System.out.println("RMI error while starting Site Server: " + e.getMessage());
+            System.err.println("RMI error while starting SiteServer-" + siteId + ": " + e.getMessage());
         } catch (Exception e) {
-            System.out.println("Error in Site Server : " + e);
+            System.err.println("Error in SiteServer-" + siteId + ": " + e.getMessage());
             e.printStackTrace();
         }
     }

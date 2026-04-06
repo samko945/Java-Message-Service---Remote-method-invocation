@@ -12,14 +12,17 @@ public class ReportingServer {
         System.out.println("PID: " + pid);
 
         try {
+            System.out.println("Starting RMI registry on port " + REGISTRY_PORT + "...");
+            Registry registry = LocateRegistry.createRegistry(REGISTRY_PORT);
+            System.out.println("RMI registry started successfully. ");
+
             ReportingService service = new ReportingServiceImpl();
 
-            Registry registry = LocateRegistry.createRegistry(REGISTRY_PORT);
-            System.out.println("Registry running on port " + REGISTRY_PORT + "...");
+            System.out.println("Binding ReportingService to RMI registry...");
             registry.rebind("ReportingService", service);
+            System.out.println("ReportingService successfully bound to registry.");
 
             System.out.println("ReportingServer running...");
-
             Thread.sleep(Long.MAX_VALUE);
 
         } catch (Exception e) {
