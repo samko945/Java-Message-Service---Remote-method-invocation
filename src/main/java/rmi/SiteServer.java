@@ -16,7 +16,7 @@ public class SiteServer {
         if (!VALID_REGIONS.contains(region)) {
             System.err.println("Invalid region: " + region);
             System.err.println("Valid regions are: " + VALID_REGIONS);
-            System.exit(1);
+            return;
         }
 
         String siteId = args[1];
