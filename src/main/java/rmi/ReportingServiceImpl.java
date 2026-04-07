@@ -54,7 +54,7 @@ public class ReportingServiceImpl extends UnicastRemoteObject implements Reporti
         return regionVisits.getOrDefault(region, 0);
     }
 
-    public synchronized int getRegionVisitorsTicketType(String region, String ticketType) {
+    public synchronized int getRegionVisitorsTicketType(String region, String ticketType) throws RemoteException {
         Map<String, Integer> regionTicketMap = regionTicketTypeVisits.get(region);
         if (regionTicketMap == null) return 0;
         return regionTicketMap.getOrDefault(ticketType, 0);
